@@ -1,26 +1,49 @@
-# 嵌入式学习工作区
+# 嵌入式 C 数据结构库
 
-这个文件夹是你的代码仓库，从今天开始所有练习代码都放在这里。
+用纯 C99 手写的链表、栈、环形队列，**无第三方依赖**，`gcc` 一行命令编译。
+
+## 编译
+
+```bash
+gcc -std=c99 -Wall -Iinclude src/ds.c test/main.c -o test/test.exe
+./test/test.exe
+```
+
+## 期望输出
+
+```
+list  : 5 4 3 2 1
+        OK
+stack : 3 2 1 OK
+queue : 1..7 进出 + 绕回 OK
+
+ALL PASS
+```
 
 ## 目录
 
-| 目录 | 放什么 |
+```
+include/ds.h    所有类型定义与函数声明
+src/ds.c        实现
+test/main.c     测试用例（51 项断言）
+```
+
+## 提供的能力
+
+| 结构 | 接口 |
 |---|---|
-| `code\` | 每天的单个练习文件（day1.c、day2.c ...） |
-| `projects\` | 完整的多文件工程（比如 Dev-C++ 项目） |
-| `notes\` | 笔记：今天学了什么、踩了什么坑 |
+| 单向链表 | `list_push_front` `list_push_back` `list_pop_front` `list_find` `list_delete` `list_len` `list_free` |
+| 栈（数组） | `stack_init` `stack_push` `stack_pop` `stack_peek` `stack_empty` `stack_full` |
+| 环形队列 | `queue_init` `queue_push` `queue_pop` `queue_empty` `queue_full` |
 
-## 约定
+## 踩过的坑
 
-1. 每天写完代码，在 `notes\` 里记三行：**是什么 / 怎么错的 / 还没懂什么**
-2. 每次写完就提交一次：
-   ```bash
-   git add .
-   git commit -m "day1: 指针与内存布局"
-   ```
-3. `.exe`、`.o` 这些编译产物不进仓库（已经写进 `.gitignore`）
+1. （等你补：realloc 之后原指针那次）
+2. （等你补：`data[top--]` 那次）
+3. （等你补：链表先 free 再读 next 那次）
 
-## 当前进度
+## 说明
 
-- 已完成 18 天基础训练（C 语言：指针 / 字符串 / 结构体 / 链表 / 栈 / 环形缓冲 / 位操作 / 多文件工程）
-- 下一步：Git 提交习惯 → 完整的 STM32 + Linux 项目
+- 环形队列容量 8，实际可用 7 —— 留一格区分「空」和「满」
+- 所有 `malloc` 失败都返回原链表头，不破坏已有数据
+- 栈和队列的 `push` / `pop` 返回 `int`，用它表示成功与否，数据通过指针传出
