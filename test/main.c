@@ -2,7 +2,7 @@
 #include "ds.h"
 
 /* ------------------------------------------------------------
- * æç®€æµ‹è¯•æ¡†æ¶ï¼šå¤±è´¥å°±è®°ä¸€ç¬”å¹¶æ‰“å°è¡Œå·ï¼Œæœ€åç»Ÿä¸€æŠ¥æ•°
+ * ¼«¼ò²âÊÔ¿ò¼Ü£ºÊ§°Ü¾Í¼ÇÒ»±Ê²¢´òÓ¡ĞĞºÅ£¬×îºóÍ³Ò»±¨Êı
  * ------------------------------------------------------------ */
 static int g_fail = 0;
 
@@ -14,7 +14,7 @@ static int g_fail = 0;
         }                                                            \
     } while (0)
 
-/* ---------------- é“¾è¡¨ ---------------- */
+/* ---------------- Á´±í ---------------- */
 static void test_list(void)
 {
     Node *h = NULL;
@@ -30,15 +30,15 @@ static void test_list(void)
     list_print(h);
     CHECK(list_len(h) == 5);
 
-    h = list_delete(h, 3);              /* åˆ ä¸­é—´ */
+    h = list_delete(h, 3);              /* É¾ÖĞ¼ä */
     CHECK(list_len(h) == 4);
     CHECK(list_find(h, 3) == NULL);
     CHECK(list_find(h, 2) != NULL);
 
-    h = list_delete(h, 9);              /* åˆ ä¸å­˜åœ¨çš„ï¼Œåº”æ— å˜åŒ– */
+    h = list_delete(h, 9);              /* É¾²»´æÔÚµÄ£¬Ó¦ÎŞ±ä»¯ */
     CHECK(list_len(h) == 4);
 
-    h = list_delete(h, 5);              /* åˆ å¤´ */
+    h = list_delete(h, 5);              /* É¾Í· */
     CHECK(list_len(h) == 3);
     CHECK(h->data == 4);
 
@@ -46,7 +46,7 @@ static void test_list(void)
     printf("        %s\n", g_fail == before ? "OK" : "FAILED");
 }
 
-/* ---------------- æ ˆ ---------------- */
+/* ---------------- Õ» ---------------- */
 static void test_stack(void)
 {
     Stack s;
@@ -61,19 +61,19 @@ static void test_stack(void)
     CHECK(stack_push(&s, 3) == 1);
 
     CHECK(stack_peek(&s, &v) == 1);
-    CHECK(v == 3);                      /* peek ä¸è¯¥æ”¹å˜æ ˆ */
+    CHECK(v == 3);                      /* peek ²»¸Ã¸Ä±äÕ» */
 
     CHECK(stack_pop(&s, &v) == 1 && v == 3);
     CHECK(stack_pop(&s, &v) == 1 && v == 2);
     CHECK(stack_pop(&s, &v) == 1 && v == 1);
 
-    CHECK(stack_pop(&s, &v) == 0);      /* ç©ºæ ˆå–ä¸å‡º */
+    CHECK(stack_pop(&s, &v) == 0);      /* ¿ÕÕ»È¡²»³ö */
     CHECK(stack_empty(&s));
 
     printf("stack : %s\n", g_fail == before ? "3 2 1 OK" : "FAILED");
 }
 
-/* ---------------- ç¯å½¢é˜Ÿåˆ— ---------------- */
+/* ---------------- »·ĞÎ¶ÓÁĞ ---------------- */
 static void test_queue(void)
 {
     Queue q;
@@ -85,23 +85,23 @@ static void test_queue(void)
     queue_init(&q);
     CHECK(queue_empty(&q));
 
-    /* 8 æ ¼çš„ç¯æœ€å¤šæ”¾ 7 ä¸ªï¼ˆç•™ä¸€æ ¼åŒºåˆ†ç©ºå’Œæ»¡ï¼‰ */
+    /* 8 ¸ñµÄ»·×î¶à·Å 7 ¸ö£¨ÁôÒ»¸ñÇø·Ö¿ÕºÍÂú£© */
     for (i = 1; i <= 7; i++)
         if (queue_push(&q, i) != 1) ok = 0;
     CHECK(ok);
 
     CHECK(queue_full(&q));
-    CHECK(queue_push(&q, 99) == 0);     /* æ»¡äº†æ”¾ä¸è¿› */
+    CHECK(queue_push(&q, 99) == 0);     /* ÂúÁË·Å²»½ø */
 
     ok = 1;
-    for (i = 1; i <= 7; i++) {          /* å…ˆè¿›å…ˆå‡º */
+    for (i = 1; i <= 7; i++) {          /* ÏÈ½øÏÈ³ö */
         if (queue_pop(&q, &v) != 1 || v != i) ok = 0;
     }
     CHECK(ok);
 
-    CHECK(queue_pop(&q, &v) == 0);      /* ç©ºé˜Ÿåˆ—å–ä¸å‡º */
+    CHECK(queue_pop(&q, &v) == 0);      /* ¿Õ¶ÓÁĞÈ¡²»³ö */
 
-    /* å…³é”®ï¼šåå¤è¿›å‡º 20 æ¬¡ï¼Œå¿…é¡»èƒ½ç»•å› */
+    /* ¹Ø¼ü£º·´¸´½ø³ö 20 ´Î£¬±ØĞëÄÜÈÆ»Ø */
     ok = 1;
     for (i = 1; i <= 20; i++) {
         if (queue_push(&q, i) != 1) { ok = 0; break; }
@@ -109,7 +109,7 @@ static void test_queue(void)
     }
     CHECK(ok);
 
-    printf("queue : %s\n", g_fail == before ? "1..7 è¿›å‡º + ç»•å› OK" : "FAILED");
+    printf("queue : %s\n", g_fail == before ? "1..7 ½ø³ö + ÈÆ»Ø OK" : "FAILED");
 }
 
 int main(void)
@@ -122,6 +122,6 @@ int main(void)
         printf("\nALL PASS\n");
         return 0;
     }
-    printf("\n%d é¡¹å¤±è´¥\n", g_fail);
+    printf("\n%d ÏîÊ§°Ü\n", g_fail);
     return 1;
 }

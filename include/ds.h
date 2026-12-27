@@ -2,11 +2,11 @@
 #define DS_H
 
 /* ============================================================
- * ds.h  â€”  åµŒå…¥å¼ C æ‰‹å†™æ•°æ®ç»“æ„åº“ï¼ˆå¤´æ–‡ä»¶ï¼‰
- * åªæ”¾å£°æ˜ï¼Œå®ç°å…¨åœ¨ src/ds.c
+ * ds.h  ¡ª  Ç¶ÈëÊ½ C ÊÖĞ´Êı¾İ½á¹¹¿â£¨Í·ÎÄ¼ş£©
+ * Ö»·ÅÉùÃ÷£¬ÊµÏÖÈ«ÔÚ src/ds.c
  * ============================================================ */
 
-/* ---------------- å•å‘é“¾è¡¨ ---------------- */
+/* ---------------- µ¥ÏòÁ´±í ---------------- */
 typedef struct Node {
     int data;
     struct Node *next;
@@ -21,28 +21,28 @@ int   list_len(Node *head);
 void  list_print(const Node *head);
 void  list_free(Node *head);
 
-/* ---------------- æ ˆï¼ˆæ•°ç»„å®ç°ï¼‰---------------- */
+/* ---------------- Õ»£¨Êı×éÊµÏÖ£©---------------- */
 #define STACK_CAP 100
 
 typedef struct Stack {
     int data[STACK_CAP];
-    int top;                 /* ä¸‹ä¸€ä¸ªç©ºä½çš„ä¸‹æ ‡ï¼ŒåŒæ—¶ä¹Ÿæ˜¯å…ƒç´ ä¸ªæ•° */
+    int top;                 /* ÏÂÒ»¸ö¿ÕÎ»µÄÏÂ±ê£¬Í¬Ê±Ò²ÊÇÔªËØ¸öÊı */
 } Stack;
 
 void stack_init(Stack *s);
 int  stack_empty(Stack *s);
 int  stack_full(Stack *s);
-int  stack_push(Stack *s, int v);      /* æˆåŠŸ 1ï¼Œæ»¡ 0 */
-int  stack_pop(Stack *s, int *out);    /* æˆåŠŸ 1ï¼Œç©º 0 */
-int  stack_peek(Stack *s, int *out);   /* åªçœ‹ä¸å– */
+int  stack_push(Stack *s, int v);      /* ³É¹¦ 1£¬Âú 0 */
+int  stack_pop(Stack *s, int *out);    /* ³É¹¦ 1£¬¿Õ 0 */
+int  stack_peek(Stack *s, int *out);   /* Ö»¿´²»È¡ */
 
-/* ---------------- ç¯å½¢é˜Ÿåˆ— ---------------- */
+/* ---------------- »·ĞÎ¶ÓÁĞ ---------------- */
 #define QUEUE_CAP 8
 
 typedef struct Queue {
     int data[QUEUE_CAP];
-    int head;                /* è¯»ä½ç½®ï¼šä¸‹ä¸€ä¸ªè¦å–çš„æ ¼å­ */
-    int tail;                /* å†™ä½ç½®ï¼šä¸‹ä¸€ä¸ªè¦å†™çš„æ ¼å­ */
+    int head;                /* ¶ÁÎ»ÖÃ£ºÏÂÒ»¸öÒªÈ¡µÄ¸ñ×Ó */
+    int tail;                /* Ğ´Î»ÖÃ£ºÏÂÒ»¸öÒªĞ´µÄ¸ñ×Ó */
 } Queue;
 
 void queue_init(Queue *q);

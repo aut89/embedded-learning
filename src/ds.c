@@ -3,7 +3,7 @@
 #include "ds.h"
 
 /* ============================================================
- * é“¾è¡¨
+ * Á´±í
  * ============================================================ */
 
 Node *list_push_front(Node *head, int v)
@@ -36,8 +36,8 @@ Node *list_pop_front(Node *head)
 {
     if (head == NULL) return NULL;
 
-    Node *next = head->next;   /* å…ˆè®°ä½ */
-    free(head);                /* å†é‡Šæ”¾ */
+    Node *next = head->next;   /* ÏÈ¼Ç×¡ */
+    free(head);                /* ÔÙÊÍ·Å */
     return next;
 }
 
@@ -61,8 +61,8 @@ Node *list_delete(Node *head, int v)
 
     while (cur != NULL) {
         if (cur->data == v) {
-            prev->next = cur->next;   /* å…ˆæ¥ä¸Š */
-            free(cur);                /* å†æ‹†æ‰ */
+            prev->next = cur->next;   /* ÏÈ½ÓÉÏ */
+            free(cur);                /* ÔÙ²ğµô */
             return head;
         }
         prev = cur;
@@ -100,7 +100,7 @@ void list_free(Node *head)
 }
 
 /* ============================================================
- * æ ˆ
+ * Õ»
  * ============================================================ */
 
 void stack_init(Stack *s)      { s->top = 0; }
@@ -126,12 +126,12 @@ int stack_pop(Stack *s, int *out)
 int stack_peek(Stack *s, int *out)
 {
     if (stack_empty(s)) return 0;
-    *out = s->data[s->top - 1];   /* ä¸åŠ¨ top */
+    *out = s->data[s->top - 1];   /* ²»¶¯ top */
     return 1;
 }
 
 /* ============================================================
- * ç¯å½¢é˜Ÿåˆ—
+ * »·ĞÎ¶ÓÁĞ
  * ============================================================ */
 
 void queue_init(Queue *q)
@@ -151,31 +151,31 @@ int queue_full(Queue *q)
 }
 
 /* ------------------------------------------------------------
- * TODOï¼ˆç¬¬ 31 å¤©ä½ æ¥å¡«ï¼‰ï¼šä¸‹é¢ä¸¤ä¸ªå‡½æ•°çš„å‡½æ•°ä½“
+ * TODO£¨µÚ 31 ÌìÄãÀ´Ìî£©£ºÏÂÃæÁ½¸öº¯ÊıµÄº¯ÊıÌå
  *
- * queue_push è¦åšä¸‰ä»¶äº‹ï¼š
- *   â‘  æ»¡äº†å°± return 0
- *   â‘¡ æŠŠ v æ”¾è¿› q->data[q->tail]
- *   â‘¢ è®© q->tail å‰è¿›ä¸€æ ¼å¹¶ä¸”ç»•å› 0 â€”â€” ç”¨å–æ¨¡
+ * queue_push Òª×öÈı¼şÊÂ£º
+ *   ¢Ù ÂúÁË¾Í return 0
+ *   ¢Ú °Ñ v ·Å½ø q->data[q->tail]
+ *   ¢Û ÈÃ q->tail Ç°½øÒ»¸ñ²¢ÇÒÈÆ»Ø 0 ¡ª¡ª ÓÃÈ¡Ä£
  *
- * queue_pop è¦åšä¸‰ä»¶äº‹ï¼š
- *   â‘  ç©ºäº†å°± return 0
- *   â‘¡ æŠŠ q->data[q->head] é€šè¿‡ *out äº¤å‡ºå»
- *   â‘¢ è®© q->head å‰è¿›ä¸€æ ¼å¹¶ä¸”ç»•å› 0 â€”â€” ç”¨å–æ¨¡
+ * queue_pop Òª×öÈı¼şÊÂ£º
+ *   ¢Ù ¿ÕÁË¾Í return 0
+ *   ¢Ú °Ñ q->data[q->head] Í¨¹ı *out ½»³öÈ¥
+ *   ¢Û ÈÃ q->head Ç°½øÒ»¸ñ²¢ÇÒÈÆ»Ø 0 ¡ª¡ª ÓÃÈ¡Ä£
  *
- * å¡«å®ŒæŠŠè¿™ä¸¤ä¸ª return 0 åˆ æ‰ã€‚
+ * ÌîÍê°ÑÕâÁ½¸ö return 0 É¾µô¡£
  * ------------------------------------------------------------ */
 
 int queue_push(Queue *q, int v)
 {
     (void)q;
     (void)v;
-    return 0;   /* TODO: æ¢æ‰è¿™ä¸ªå ä½ */
+    return 0;   /* TODO: »»µôÕâ¸öÕ¼Î» */
 }
 
 int queue_pop(Queue *q, int *out)
 {
     (void)q;
     (void)out;
-    return 0;   /* TODO: æ¢æ‰è¿™ä¸ªå ä½ */
+    return 0;   /* TODO: »»µôÕâ¸öÕ¼Î» */
 }
