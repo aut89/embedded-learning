@@ -166,16 +166,19 @@ int queue_full(Queue *q)
  * 填完把这两个 return 0 删掉。
  * ------------------------------------------------------------ */
 
+
 int queue_push(Queue *q, int v)
 {
-    (void)q;
-    (void)v;
-    return 0;   /* TODO: 换掉这个占位 */
+   if(queue_full(q))  return 0;            // ① 满了
+      q->data[q->tail]=v;                  // ② 放进去
+     q->tail=(q->tail+1)%QUEUE_CAP;   // ③ 前进并绕回
+    return 1;
 }
 
 int queue_pop(Queue *q, int *out)
 {
-    (void)q;
-    (void)out;
-    return 0;   /* TODO: 换掉这个占位 */
+    if (queue_empty(q)) return 0;             // ① 空了
+    *out = q->data[q->head];                  // ② 交出去
+    q->head = (q->head + 1) % QUEUE_CAP;      // ③ 前进并绕回
+    return 1;
 }
