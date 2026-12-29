@@ -150,22 +150,6 @@ int queue_full(Queue *q)
     return (q->tail + 1) % QUEUE_CAP == q->head;
 }
 
-/* ------------------------------------------------------------
- * TODO（第 31 天你来填）：下面两个函数的函数体
- *
- * queue_push 要做三件事：
- *   ① 满了就 return 0
- *   ② 把 v 放进 q->data[q->tail]
- *   ③ 让 q->tail 前进一格并且绕回 0 —— 用取模
- *
- * queue_pop 要做三件事：
- *   ① 空了就 return 0
- *   ② 把 q->data[q->head] 通过 *out 交出去
- *   ③ 让 q->head 前进一格并且绕回 0 —— 用取模
- *
- * 填完把这两个 return 0 删掉。
- * ------------------------------------------------------------ */
-
 
 int queue_push(Queue *q, int v)
 {
