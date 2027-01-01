@@ -21,3 +21,7 @@ clean:
 	rm -f $(TARGET)
 
 .PHONY: all run clean
+
+rebuild:
+	$(CC) $(CFLAGS) src/ds_rebuild.c test/main.c -o test/rebuild.exe
+	./test/rebuild.exe
